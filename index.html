@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geelong Premium Network</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+body {
+  font-family: -apple-system, Arial;
+  background: linear-gradient(135deg, #0f172a, #111827);
+  padding: 4px;
+  color: #fff;
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+h2 {
+  text-align: center;
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+/* INPUTS */
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 3px 0;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  box-sizing: border-box;
+}
+
+select {
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+input:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* BUTTONS */
+button {
+  padding: 11px;
+  margin: 1px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ACTIVE BUTTON */
+.glow {
+  background: #facc15 !important;
+  color: #000 !important;
+  box-shadow: 0 0 8px #facc15;
+}
+
+/* SECTIONS */
+.section {
+  margin-top: 6px;
+}
+
+/* SECTION HEADINGS */
+h3 {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+/* ROW BUTTON GROUP */
+.row {
+  display: flex;
+  gap: 3px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.row button {
+  flex: 1;
+  min-width: 0;
+}
+
+/* COLUMNS */
+.twoCol {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.twoCol input {
+  flex: 1;
+  min-width: 0;
+}
+
+.threeCol {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.threeCol input {
+  flex: 1;
+  min-width: 0;
+}
+
+.threeCol button {
+  flex: 0.6;
+  min-width: 0;
+}
+
+/* PRICE BOX */
+.priceBox {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0 8px;
+}
+
+.priceBox span {
+  color: #000;
+  font-weight: bold;
+}
+
+.priceBox input {
+  border: none;
+  outline: none;
+  padding: 12px;
+}
+
+/* DEPOSIT BOX */
+.depositBox {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0 8px;
+  margin-top: 3px;
+}
+
+.depositBox span {
+  color: #000;
+  font-weight: bold;
+}
+
+.depositBox input {
+  border: none;
+  outline: none;
+  padding: 12px;
+  flex: 1;
+}
+
+/* AUTOCOMPLETE */
+.autocomplete-container {
+  position: relative;
+  width: 100%;
+}
+
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+  margin-top: -4px;
+}
+
+.autocomplete-list.active {
+  display: block;
+}
+
+.autocomplete-item {
+  padding: 12px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.autocomplete-item:hover {
+  background: #f0f0f0;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.pac-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  background-size: contain;
+}
+
+</style>
+</head>
+<body>
+
+<h2>GEELONG PREMIUM NETWORK</h2>
+
+<!-- NAME + PHONE -->
+<div class="twoCol">
+  <input placeholder="Passenger Name">
+  <input type="tel" inputmode="numeric" placeholder="Phone Number">
+</div>
+
+<!-- PICKUP -->
+<div class="autocomplete-container">
+  <input placeholder="Pickup Location">
+</div>
+
+<!-- DROP -->
+<div class="autocomplete-container">
+  <input placeholder="Drop Location">
+</div>
+
+<!-- PASSENGERS -->
+<div class="section">
+<div class="threeCol">
+  <input type="tel" inputmode="numeric" placeholder="Adults">
+  <input type="tel" inputmode="numeric" placeholder="Kids">
+  <input type="tel" inputmode="numeric" placeholder="Luggage">
+</div>
+</div>
+
+<!-- PICKUP TIME -->
+<div class="section">
+<h3>Pickup Time</h3>
+
+<div class="row">
+  <button>Quick</button>
+  <button>Ready Now</button>
+  <button>Later</button>
+</div>
+
+<div class="threeCol">
+  <input type="date">
+  <input type="text" placeholder="HH:MM">
+  <button>AM</button>
+  <button>PM</button>
+</div>
+
+</div>
+
+<!-- VEHICLE -->
+<div class="section">
+<h3>Vehicle</h3>
+
+<div class="row">
+  <button>Sedan</button>
+  <button>SUV</button>
+  <button>Luxury</button>
+  <button>MAXI</button>
+</div>
+
+</div>
+
+<!-- PAYMENT -->
+<div class="section">
+<h3>Payment</h3>
+
+<div class="row">
+  <button>Cabcharge</button>
+  <button>Card</button>
+  <button>MPTP</button>
+  <button>Cash</button>
+  <button>Deposit</button>
+</div>
+
+</div>
+
+<!-- PRICE -->
+<div class="section">
+<h3>Price</h3>
+
+<div class="row">
+  <button>Meter</button>
+  <button>Set Price</button>
+</div>
+
+<div class="priceBox">
+  <span>$</span>
+  <input type="tel" inputmode="numeric" placeholder="Enter amount">
+</div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="section">
+
+<button style="width:100%; background:#10b981;">
+DISPATCH
+</button>
+
+<div style="display:flex; gap:4px; width:100%;">
+
+<button style="flex:1;">
+Send Quote
+</button>
+
+<button style="flex:1;">
+Confirmation
+</button>
+
+<button style="flex:1; background:#8b5cf6;">
+Follow Up
+</button>
+
+</div>
+
+</div>
+
+<!-- RECENT JOBS -->
+<div class="section">
+<h3>Recent Jobs</h3>
+
+<select>
+<option>-- Select Previous Job --</option>
+</select>
+
+</div>
+
+</body>
+</html>
